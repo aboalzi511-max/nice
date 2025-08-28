@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>Hacked Page</title>
+  <style>
+    body {
+      background: #000;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #f00;
+      font-family: monospace;
+      text-align: center;
+    }
+    img {
+      max-width: 90vw;
+      max-height: 70vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.6);
+    }
+    .text {
+      margin-top: 16px;
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 0 0 15px red;
+    }
+    a {
+      margin-top: 15px;
+      font-size: 22px;
+      color: #0f0;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      animation: blink 1s infinite, move 2s infinite alternate;
+    }
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+    @keyframes move {
+      0% { transform: translateX(-10px); }
+      100% { transform: translateX(10px); }
+    }
+  </style>
+  <!-- تحويل تلقائي بعد 3 ثواني -->
+  <meta http-equiv="refresh" content="3; url=https://discord.gg/VTXgN9sHWE" />
+</head>
+<body>
+  <img src="images.jfif" alt="الصورة" />
+  <div class="text">Hacked By #AlOtAiBi</div>
+  <a href="https://discord.gg/VTXgN9sHWE" target="_blank">إنضم لسيرفرنا 🚀</a>
+
+  <audio id="music" src="https://files.catbox.moe/ohwtsa.mp3" autoplay loop muted></audio>
+
+  <script>
+    const audio = document.getElementById("music");
+    audio.volume = 1.0;
+    let tryPlay = setInterval(() => {
+      audio.muted = false;
+      audio.play().then(() => {
+        clearInterval(tryPlay);
+      }).catch(() => {});
+    }, 1000);
+  </script>
+</body>
+</html>
