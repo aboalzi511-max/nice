@@ -1,71 +1,87 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8">
   <title>Hacked Page</title>
   <style>
     body {
-      background: #000;
+      background: black;
       margin: 0;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      color: #f00;
+      flex-direction: column;
+      color: red;
       font-family: monospace;
       text-align: center;
     }
     img {
       max-width: 90vw;
-      max-height: 70vh;
+      max-height: 60vh;
       border-radius: 12px;
       box-shadow: 0 10px 40px rgba(0,0,0,.6);
     }
     .text {
-      margin-top: 16px;
+      margin-top: 15px;
       font-size: 28px;
       font-weight: bold;
       text-shadow: 0 0 15px red;
     }
-    a {
-      margin-top: 15px;
-      font-size: 22px;
-      color: #0f0;
-      text-decoration: none;
+    .dvd {
+      position: absolute;
+      font-size: 26px;
       font-weight: bold;
-      display: inline-block;
-      animation: blink 1s infinite, move 2s infinite alternate;
-    }
-    @keyframes blink {
-      0% { opacity: 1; }
-      50% { opacity: 0.3; }
-      100% { opacity: 1; }
-    }
-    @keyframes move {
-      0% { transform: translateX(-10px); }
-      100% { transform: translateX(10px); }
+      color: #0f0;
+      text-shadow: 0 0 10px #0f0;
+      white-space: nowrap;
     }
   </style>
-  <!-- تحويل تلقائي بعد 3 ثواني -->
-  <meta http-equiv="refresh" content="3; url=https://discord.gg/VTXgN9sHWE" />
 </head>
 <body>
   <img src="images.jfif" alt="الصورة" />
   <div class="text">Hacked By #AlOtAiBi</div>
-  <a href="https://discord.gg/VTXgN9sHWE" target="_blank">إنضم لسيرفرنا 🚀</a>
+
+  <a href="https://discord.gg/VTXgN9sHWE" class="dvd" target="_blank">
+    https://discord.gg/VTXgN9sHWE
+  </a>
 
   <audio id="music" src="https://files.catbox.moe/ohwtsa.mp3" autoplay loop muted></audio>
 
   <script>
+    // تشغيل الصوت تلقائي
     const audio = document.getElementById("music");
     audio.volume = 1.0;
     let tryPlay = setInterval(() => {
       audio.muted = false;
-      audio.play().then(() => {
-        clearInterval(tryPlay);
-      }).catch(() => {});
+      audio.play().then(() => clearInterval(tryPlay)).catch(() => {});
     }, 1000);
+
+    // حركة الرابط زي DVD
+    const dvd = document.querySelector(".dvd");
+    let x = 100, y = 100;
+    let dx = 2, dy = 2;
+
+    function move() {
+      const rect = dvd.getBoundingClientRect();
+      const maxX = window.innerWidth - rect.width;
+      const maxY = window.innerHeight - rect.height;
+
+      x += dx;
+      y += dy;
+
+      if (x <= 0 || x >= maxX) dx = -dx;
+      if (y <= 0 || y >= maxY) dy = -dy;
+
+      dvd.style.left = x + "px";
+      dvd.style.top = y + "px";
+
+      requestAnimationFrame(move);
+    }
+
+    dvd.style.position = "absolute";
+    move();
   </script>
 </body>
 </html>
